@@ -1,0 +1,15 @@
+<form [formGroup]="userForm" (ngSubmit)="submitForm()">
+    <label>Name:</label>
+    <input type="text" formControlName="name" />
+    <div *ngIf="userForm.controls.name.invalid && userForm.controls.name.touched">
+        Name is Required (Min 3 characters)
+    </div>
+
+       <label>Email:</label>
+    <input type="text" formControlName="email" />
+    <div *ngIf="userForm.controls.email.invalid && userForm.controls.email.touched">
+        Enter a valid Email
+    </div>
+
+    <button type="submit" [disabled]="userForm.invalid">Submit</button>
+</form>
